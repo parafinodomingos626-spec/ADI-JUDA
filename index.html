@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TVM - Televisão de Moçambique</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #fff;
+        color: #333;
+        transition: 0.10s;
+      }
+
+      header {
+        background: #00274d;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        flex-wrap: wrap;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+        text-align: center;
+        flex: 1;
+      }
+
+      #logoTVM {
+        position: absolute;
+        right: 20px;
+        font-weight: bold;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      #logoTVM span:nth-child(1) {
+        color: #e2001a;
+      }
+
+      #logoTVM span:nth-child(2) {
+        color: #ffd600;
+      }
+
+      #logoTVM span:nth-child(3) {
+        color: #0055a4;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        width: 100%;
+      }
+
+      #banner {
+        position: relative;
+        overflow: hidden;
+        height: 200px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      #banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        transition: opacity 1s;
+      }
+
+      #banner-text {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        color: white;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+      }
+
+      .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .card {
+        flex: 1 1 calc(33% - 15px);
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 8px;
+        transition: transform 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+      }
+
+      .card h4 {
+        margin-bottom: 5px;
+        font-size: 1rem;
+      }
+
+      .card .categoria {
+        font-size: 0.8rem;
+        color: #555;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .card p {
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+      }
+
+      .card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 5px;
+      }
+
+      .card video,
+      .card iframe,
+      .card audio {
+        width: 100%;
+        border-radius: 5px;
+        margin-top: 5px;
+      }
+
+      form {
+        max-width: 400px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 0.9rem;
+      }
+
+      button {
+        background-color: #00274d;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #001f3f;
+      }
+
+      .filtro-btn {
+        padding: 5px 8px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #00274d;
+        color: white;
+        margin-right: 5px;
+        font-size: 0.9rem;
+      }
+
+      .filtro-btn:hover {
+        background-color: #001f3f;
+      }
+
+      .noturno {
+        background: #1e1e1e;
+        color: #f5f5f5;
+      }
+
+      .noturno header {
+        background: #000;
+      }
+
+      .noturno .filtro-btn,
+      .noturno button {
+        background-color: #333;
+        color: #f5f5f5;
+      }
+
+      .noturno .filtro-btn:hover,
+      .noturno button:hover {
+        background-color: #555;
+      }
+
+      .comment-box {
+        background: #eaeaea;
+        padding: 8px;
+        border-radius: 5px;
+        margin-top: 5px;
+      }
+
+      .comment-box p {
+        margin-bottom: 3px;
+      }
+
+      .comment-box input,
+      .comment-box button {
+        margin-top: 3px;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      footer {
+        background: #00274d;
+        color: white;
+        padding: 8px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        overflow: hidden;
+        font-size: 0.9rem;
+      }
+
+      #marquee {
+        display: inline-block;
+        white-space: nowrap;
+        animation: marquee 60s linear infinite;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(100%);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 5px;
+      }
+
+      .social-buttons a {
+        color: white;
+        text-decoration: none;
+        background: #0055a4;
+        padding: 5px 8px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+
+      .social-buttons a:hover {
+        background: #003366;
+      }
+
+      @media (max-width: 1024px) {
+        .card {
+          flex: 1 1 calc(50% - 10px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          flex-direction: column;
+        }
+
+        .card {
+          flex: 1 1 100%;
+        }
+
+        header h1 {
+          font-size: 1.5rem;
+        }
+
+        #logoTVM {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1 style="color: red;">SEJA BEM VINDO A TELEVISÃO DE MOÇAMBIQUE</h1>
+
+      <div id="logoTVM"><span>T</span><span>V</span><span>M</span>-<span style="color: #db2b08;">UnisCede-Moçambique</span></div>
+      <p>Domingos Albano Parafino- Estudante do 3º Ano</p>
+      <nav>
+        <a href="#home">Início</a>
+        <a href="#programacao">Programação</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#contacto">Contacto</a>
+        <button onclick="toggleNoturno()">Modo Noturno</button>
+       
+      </nav>
+    </header>
+
+    <section id="home">
+      <div id="banner">
+        <img
+          src="https://images.unsplash.com/photo-1581091012184-1cb6f1a0cf57"
+          style="opacity: 1"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1526045612212-70caf35c14df"
+          style="opacity: 0"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d"
+          style="opacity: 0"
+        />
+        <div id="banner-text">Destaques e transmissões ao vivo da TVM</div>
+      </div>
+      <h2>Destaques do Dia</h2>
+      <div id="destaques" class="card-container"></div>
+    </section>
+
+    <section id="programacao">
+      <h2>Programação da TVM</h2>
+      <div>
+        <button class="filtro-btn" onclick="filtrarProgramas('Todos')">
+          Todos
+        </button>
+        <button class="filtro-btn" onclick="filtrarProgramas('Notícias')">
+          Notícias
+        </button>
+        <button class="filtro-btn" onclick="filtrarProgramas('Entretenimento')">
+          Entretenimento
+        </button>
+        <button class="filtro-btn" onclick="filtrarProgramas('Esportes')">
+          Esportes
+        </button>
+      </div>
+      <div
+        id="lista-programas"
+        class="card-container"
+        style="margin-top: 15px"
+      ></div>
+    </section>
+
+    <section id="videos">
+      <h2>Vídeos e Transmissão ao Vivo</h2>
+      <div id="lista-videos" class="card-container"></div>
+    </section>
+
+    <section id="audios">
+      <h2>Áudios e Programas</h2>
+      <div id="lista-audios" class="card-container"></div>
+    </section>
+
+    <section id="noticias">
+      <h2>Últimas Notícias</h2>
+      <div id="lista-noticias" class="card-container"></div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacte a TVM</h2>
+      <form id="form-contacto" onsubmit="return validarContacto()">
+        <input type="text" id="c-nome" placeholder="Nome" />
+        <input type="email" id="c-email" placeholder="Email" />
+        <input type="text" id="assunto" placeholder="Assunto" />
+        <textarea id="mensagem" placeholder="Mensagem"></textarea>
+        <button type="submit">Enviar Mensagem</button>
+      </form>
+      <div style="margin-top: 10px; font-size: 0.9rem">
+        <p>Endereço: Avenida da TV, Maputo, Moçambique</p>
+        <p>Telefone: +258 843753174/ 878348735</p>
+        <p>Redes Sociais:</p>
+        <div class="social-buttons">
+          <a href="https://facebook.com" target="_blank">Facebook</a>
+          <a href="https://instagram.com" target="_blank">Instagram</a>
+          <a href="https://wa.me/25821000000" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div id="marquee">
+        Últimas Notícias: Futebol: Mozambique vs Angola | Política: Eleição
+        Municipal | Cultura: Concerto de Musicos Moçambicanos | Futebol:
+        Resultados do Campeonato Nacional | Cultura: Novo Álbum Local; Venâncio
+        Mondlane nega ter convocado manifestações nas ruas; Viúva de Elvino Dias
+        revela que alguns bens ainda estão na PGR; Partido ANAMOLA abre sede em
+        Maputo e homenageia o advogado do povo.
+      </div>
+    </footer>
+
+    <script>
+      // ===== Banner Rotativo =====
+      let bannerIndex = 0;
+      const banners = document.querySelectorAll("#banner img");
+      setInterval(() => {
+        banners[bannerIndex].style.opacity = 0;
+        bannerIndex = (bannerIndex + 1) % banners.length;
+        banners[bannerIndex].style.opacity = 1;
+      }, 5000);
+
+      // ===== Esta Secção apresenta os  dados dos descaques do dia a dia  =====
+      const destaquesData = [
+        {
+          titulo: "Moçambique",
+          desc: "Resumo das publicidades moçambicano do dia a dia",
+          categoria: "Publicidades",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+        },
+        {
+          titulo: "Eleição Municipal",
+          desc: "Atualizações da política moçambicana",
+          categoria: "Política",
+          img: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c",
+        },
+        {
+          titulo: "Concerto de Musica",
+          desc: "Destaque para músicos moçambicanos",
+          categoria: "Cultura",
+          img: "https://images.unsplash.com/photo-1505238680356-667803448bb6",
+        },
+        {
+          titulo: "Novo Album Local",
+          desc: "Lançamento de novo álbum de artista moçambicano",
+          categoria: "Cultura",
+          img: "https://images.unsplash.com/photo-1534430480870-6e7e2ebd3d2b",
+        },
+        {
+          titulo: "Clube Desportivo Nacional",
+          desc: "Resultados do campeonato nacional",
+          categoria: "Futebol",
+          img: "https://images.unsplash.com/photo-1554284126-aa88f22d6234",
+        },
+      ];
+
+      const programasData = [
+        { titulo: "Jornal da Noite", horario: "19:00", categoria: "Notícias" },
+        {
+          titulo: "Show de Talentos",
+          horario: "20:00",
+          categoria: "Entretenimento",
+        },
+        { titulo: "Esporte em Foco", horario: "21:00", categoria: "Esportes" },
+      ];
+
+      const videosData = [
+        {
+          titulo: "Programa Infantil",
+          src: "https://www.w3schools.com/html/mov_bbb.mp4 ",
+        },
+        {
+          titulo: "Transmissão ao Vivo",
+          src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+          live: true,
+        },
+        {
+          titulo: "Programa Cultural",
+          src: "https://www.w3schools.com/html/mov_bbb.mp4",
+        },
+      ];
+
+      const audiosData = [
+        {
+          titulo: "Programa Musical 1",
+          src: "https://www.w3schools.com/html/horse.mp3",
+        },
+        {
+          titulo: "Programa Musical 2",
+          src: "https://www.w3schools.com/html/horse.mp3",
+        },
+      ];
+
+      // ===== Esta Secção é para ser redicionado nos links de FB,INSTAGRAMO, TVM, Renderização Dinâmica =====
+      function renderCards() {
+        const destaques = document.getElementById("destaques");
+        destaques.innerHTML = "";
+        destaquesData.forEach((d) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<div class="categoria">${d.categoria}</div><img src="${d.img}" alt="${d.titulo}"><h4>${d.titulo}</h4><p>${d.desc}</p>
+    <div class="social-buttons">
+        <a href="https://facebook.com" target="_blank">FB</a>
+        <a href="https://instagram.com" target="_blank">IG</a>
+        <a href="https://youtube.com" target="_blank">TVM</a>
+
+    </div>`;
+          destaques.appendChild(card);
+        });
+
+        const listaProgramas = document.getElementById("lista-programas");
+        listaProgramas.innerHTML = "";
+        programasData.forEach((p) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.dataset.categoria = p.categoria;
+          card.innerHTML = `<h4>${p.titulo}</h4><p>Horário: ${p.horario}</p>`;
+          listaProgramas.appendChild(card);
+        });
+
+        const listaVideos = document.getElementById("lista-videos");
+        listaVideos.innerHTML = "";
+        videosData.forEach((v) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          if (v.live) {
+            card.innerHTML = `<h4>${v.titulo} (Ao Vivo)</h4><iframe width="100%" height="150" src="${v.src}" frameborder="0" allowfullscreen></iframe>
+    <div class="comment-box">
+    <input type="text" placeholder="Deixe seu comentário">
+    <button onclick="adicionarComentario(this)">Comentar</button>
+    </div>
+    <div class="social-buttons">
+        <a href="https://facebook.com" target="_blank">FB</a>
+        <a href="https://instagram.com" target="_blank">IG</a>
+        <a href="https://youtube.com" target="_blank">TVM</a>
+    </div>`;
+          } else {
+            card.innerHTML = `<h4>${v.titulo}</h4>
+        <video controls src="${v.src}"></video>
+        <div class="comment-box">
+        <input type="text" placeholder="Deixe seu comentário">
+        <button onclick="adicionarComentario(this)">Comentar</button>
+        </div>
+        <div class="social-buttons">
+        <a href="https://facebook.com" target="_blank">FB</a>
+        <a href="https://instagram.com" target="_blank">IG</a>
+        <a href="https://youtube.com" target="_blank">TVM</a>
+        </div>`;
+          }
+          listaVideos.appendChild(card);
+        });
+
+        const listaAudios = document.getElementById("lista-audios");
+        listaAudios.innerHTML = "";
+        audiosData.forEach((a) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<h4>${a.titulo}</h4><audio controls src="${a.src}"></audio>
+    <div class="social-buttons">
+    <a href="https://facebook.com" target="_blank">FB</a>
+    <a href="https://instagram.com" target="_blank">IG</a>
+    <a href="https://youtube.com" target="_blank">TVM</a>
+    </div>`;
+          listaAudios.appendChild(card);
+        });
+
+        const listaNoticias = document.getElementById("lista-noticias");
+        listaNoticias.innerHTML = "";
+        noticiasData.forEach((n) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.dataset.categoria = n.categoria;
+          card.innerHTML = `<div class="categoria">${n.categoria}</div><h4>${n.titulo}</h4><p>${n.desc}</p>
+    <div class="comment-box">
+    <input type="text" placeholder="Deixe seu comentário">
+    <button onclick="adicionarComentario(this)">Comentar</button>
+    </div>
+    <div class="social-buttons">
+        <a href="https://facebook.com" target="_blank">FB</a>
+        <a href="https://instagram.com" target="_blank">IG</a>
+        <a href="https://youtube.com" target="_blank">TVM</a>
+    </div>`;
+          listaNoticias.appendChild(card);
+        });
+      }
+      renderCards();
+
+      // ===== Filtros =====
+      function filtrarProgramas(categoria) {
+        const cards = document.querySelectorAll("#lista-programas .card");
+        cards.forEach(
+          (c) =>
+            (c.style.display =
+              categoria === "Todos" || c.dataset.categoria === categoria
+                ? "block"
+                : "none")
+        );
+      }
+
+      // =====Este Secção é para os usuarios possam colocar os seu  Comentários =====
+      function adicionarComentario(btn) {
+        const input = btn.previousElementSibling;
+        if (input.value.trim() === "") {
+          alert("Digite um comentário!");
+          return;
+        }
+        const p = document.createElement("p");
+        p.textContent = input.value;
+        btn.parentNode.insertBefore(p, input);
+
+        const key = "comentariosTVM";
+        let comentarios = JSON.parse(localStorage.getItem(key) || "[]");
+        comentarios.push(input.value);
+        localStorage.setItem(key, JSON.stringify(comentarios));
+
+        input.value = "";
+      }
+
+      // ===== Esta Secção é de Formulário de Contacto,  =====
+      function validarContacto() {
+        const nome = document.getElementById("c-nome").value;
+        const email = document.getElementById("c-email").value;
+        const assunto = document.getElementById("assunto").value;
+        const mensagem = document.getElementById("mensagem").value;
+        if (!nome || !email || !assunto || !mensagem) {
+          alert("Preencha todos os campos!");
+          return false;
+        }
+        alert("Mensagem enviada com sucesso!");
+        document.getElementById("form-contacto").reset();
+        return false;
+      }
+
+      // ===== Tema Noturno =====
+      function toggleNoturno() {
+        document.body.classList.toggle("noturno");
+      }
+    </script>
+  </body>
+</html>
